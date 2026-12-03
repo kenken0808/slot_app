@@ -1622,7 +1622,7 @@ def kabaneriunato_tools():
 # 🔹 ヴヴヴ優遇ツール（/vvv2/tools）
 # ================================
 @app.route("/vvv2/tools")
-def kabaneriunato_tools():
+def vvv2_tools():
     base = os.path.join(app.root_path, "static", "tools", "vvv2")
     index_path = os.path.join(base, "index.html")
     if os.path.exists(index_path):
