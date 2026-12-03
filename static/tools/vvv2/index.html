@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ヴァルヴレイヴ2 機械割判別ツール</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b101b;color:#edf1f8;font-family:system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}main{max-width:540px;margin:auto;padding:24px 16px}header{border-left:3px solid #ef5262;padding-left:14px;margin:8px 0 24px}header small{color:#a0aabd;font-size:10px;font-weight:700;letter-spacing:.22em}h1{font-size:23px;letter-spacing:.04em;margin:4px 0}header p{font-size:12px;color:#a0aabd;margin:0}section{background:#141c2b;border:1px solid #253044;border-radius:16px;padding:16px;margin-bottom:12px}h2{font-size:13px;letter-spacing:.05em;color:#b5c0d2;margin:0 0 14px}.buttons,.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}button{font:inherit;font-weight:700;border:1px solid transparent;border-radius:10px;padding:15px 8px;cursor:pointer;touch-action:manipulation;color:white;transition:transform .1s,filter .1s}button:active:not(:disabled){transform:scale(.97);filter:brightness(1.2)}button:focus-visible{outline:2px solid white;outline-offset:3px}button:disabled{opacity:.35;cursor:default}.cz{background:#29374b;color:#d9e5f6;border-color:#42536d}.battle{background:#19365c;color:#a9d0ff;border-color:#30588a}.rev{background:#642631;color:#ffc0c7;border-color:#a34050}.at{background:#e9bd68;color:#251a08;border-color:#f3ce87}.actions{display:flex;gap:10px;margin-top:12px}.actions button{flex:1;background:transparent;border-color:#344055;color:#aeb9ca;font-size:12px;padding:10px}#history{display:flex;flex-wrap:wrap;gap:6px;min-height:32px;align-items:center}.chip{font-size:12px;padding:6px 9px;border-radius:6px;border:1px solid;font-weight:600}.chip:last-child{outline:1px solid #c4cddd;outline-offset:2px}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.stat{text-align:center;padding:4px 2px;font-size:11px;color:#aeb9ca}.stat+.stat{border-left:1px solid #303b4e}.stat strong{display:block;font-size:27px;margin-top:7px;color:#f4f6fa;font-variant-numeric:tabular-nums}.result{text-align:center;background:linear-gradient(145deg,#202c40,#141b29);border-color:#5b503c;padding:22px 12px}.result h2{color:#e9bd68;margin-bottom:4px}.result strong{display:block;font-size:44px;letter-spacing:-.04em;margin:8px 0;color:#f5d28d;font-variant-numeric:tabular-nums}#status{font-size:12px;color:#aeb9ca;min-height:18px}.empty{color:#8794aa;font-size:13px}.history-heading{display:flex;justify-content:space-between;align-items:center}.history-heading span{font-size:10px;color:#8794aa;margin-bottom:14px}@media(max-width:360px){main{padding:16px 10px}section{padding:12px}.stat{font-size:10px}h1{font-size:20px}}
+</style>
+</head>
+<body><main>
+<header><small>VALVRAVE II / DATA TOOL</small><h1>ヴァルヴレイヴ2</h1><p>機械割判別ツール</p></header>
+
+<section class="result" aria-live="polite"><h2>機械割</h2><strong id="rate">対象外</strong><div id="status"></div></section>
+
+<section><div class="stats"><div class="stat">総革命ボナ回数<strong id="revTotal">0回</strong></div><div class="stat">総AT回数<strong id="atTotal">0回</strong></div><div class="stat">直前の連続AT回数<strong id="streak">0回</strong></div></div></section>
+<section><h2>履歴入力</h2><div class="buttons">
+<button class="cz" data-type="CZ">CZ</button><button class="battle" data-type="決戦ボナ">決戦ボナ</button><button class="rev" data-type="革命ボナ">革命ボナ</button><button class="at" data-type="AT">AT</button>
+</div><div class="actions"><button id="undo">1つ戻す</button><button id="reset">リセット</button></div></section>
+
+<section><div class="history-heading"><h2>入力履歴</h2><span>古い順 → 最新</span></div><div id="history"></div></section>
+</main><script>
+// =====================================================
+// 機械割設定：総革命ボナ回数, 総AT回数, 直前AT回数
+// null を実際の機械割（例：105.3）に変更してください。
+// 組み合わせは自由に追加できます。
+// =====================================================
+const RATE_TABLE = {
+  "0,1,1": null,
+  "0,2,1": null,
+  "0,2,2": null,
+  "0,3,1": null,
+  "0,3,2": null,
+  "0,3,3": null,
+  "0,4,1": null,
+  "0,4,2": null,
+  "0,4,3": null,
+  "0,4,4": null,
+  "0,5,1": null,
+  "0,5,2": null,
+  "0,5,3": null,
+  "0,5,4": null,
+  "0,5,5": null,
+  "1,1,1": null,
+  "1,2,1": null,
+  "1,2,2": null,
+  "1,3,1": null,
+  "1,3,2": null,
+  "1,3,3": null,
+  "1,4,1": null,
+  "1,4,2": null,
+  "1,4,3": null,
+  "1,4,4": null,
+  "1,5,1": null,
+  "1,5,2": null,
+  "1,5,3": null,
+  "1,5,4": null,
+  "1,5,5": null,
+  "2,1,1": null,
+  "2,2,1": null,
+  "2,2,2": null,
+  "2,3,1": null,
+  "2,3,2": null,
+  "2,3,3": null,
+  "2,4,1": null,
+  "2,4,2": null,
+  "2,4,3": null,
+  "2,4,4": null,
+  "2,5,1": null,
+  "2,5,2": null,
+  "2,5,3": null,
+  "2,5,4": null,
+  "2,5,5": null,
+  "3,1,1": null,
+  "3,2,1": null,
+  "3,2,2": null,
+  "3,3,1": null,
+  "3,3,2": null,
+  "3,3,3": null,
+  "3,4,1": null,
+  "3,4,2": null,
+  "3,4,3": null,
+  "3,4,4": null,
+  "3,5,1": null,
+  "3,5,2": null,
+  "3,5,3": null,
+  "3,5,4": null,
+  "3,5,5": null,
+  "4,1,1": null,
+  "4,2,1": null,
+  "4,2,2": null,
+  "4,3,1": null,
+  "4,3,2": null,
+  "4,3,3": null,
+  "4,4,1": null,
+  "4,4,2": null,
+  "4,4,3": null,
+  "4,4,4": null,
+  "4,5,1": null,
+  "4,5,2": null,
+  "4,5,3": null,
+  "4,5,4": null,
+  "4,5,5": null,
+  "5,1,1": null,
+  "5,2,1": null,
+  "5,2,2": null,
+  "5,3,1": null,
+  "5,3,2": null,
+  "5,3,3": null,
+  "5,4,1": null,
+  "5,4,2": null,
+  "5,4,3": null,
+  "5,4,4": null,
+  "5,5,1": null,
+  "5,5,2": null,
+  "5,5,3": null,
+  "5,5,4": null,
+  "5,5,5": null,
+};
+const historyList = [];
+const classes = {"CZ":"cz","決戦ボナ":"battle","革命ボナ":"rev","AT":"at"};
+const $ = id => document.getElementById(id);
+function render(){
+  const revTotal = historyList.filter(x => x === "革命ボナ").length;
+  const atTotal = historyList.filter(x => x === "AT").length;
+  let streak = 0;
+  for(let i = historyList.length - 1; i >= 0 && historyList[i] === "AT"; i--) streak++;
+  $("revTotal").textContent = revTotal + "回";
+  $("atTotal").textContent = atTotal + "回";
+  $("streak").textContent = streak + "回";
+  $("history").replaceChildren();
+  if(!historyList.length){const span=document.createElement("span");span.className="empty";span.textContent="履歴なし";$("history").append(span);}
+  historyList.forEach((type,i)=>{const span=document.createElement("span");span.className="chip "+classes[type];span.textContent=(i+1)+". "+type;$("history").append(span);});
+  const rate = RATE_TABLE[`${revTotal},${atTotal},${streak}`];
+  if(streak === 0){$("rate").textContent="対象外";$("status").textContent=historyList.length ? "最新の履歴がATではありません" : "履歴を入力してください";}
+  else if(!Number.isFinite(rate)){$("rate").textContent="未設定";$("status").textContent="該当する機械割が設定されていません";}
+  else{$("rate").textContent=rate.toFixed(1)+"%";$("status").textContent="革命ボナ "+revTotal+"回 / AT "+atTotal+"回 / 直前AT "+streak+"回";}
+  $("undo").disabled=$("reset").disabled=historyList.length===0;
+}
+document.querySelectorAll("[data-type]").forEach(button=>button.addEventListener("click",()=>{historyList.push(button.dataset.type);render();}));
+$("undo").addEventListener("click",()=>{historyList.pop();render();});
+$("reset").addEventListener("click",()=>{if(confirm("履歴をリセットしますか？")){historyList.length=0;render();}});
+render();
+</script></body></html>

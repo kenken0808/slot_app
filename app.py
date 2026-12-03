@@ -1614,10 +1614,19 @@ def hokutotensei2_tools():
 def kabaneriunato_tools():
     base = os.path.join(app.root_path, "static", "tools", "kabaneriunato")
     index_path = os.path.join(base, "index.html")
-
     if os.path.exists(index_path):
         return send_from_directory(base, "index.html")
+    abort(404)
 
+# ================================
+# 🔹 ヴヴヴ優遇ツール（/vvv2/tools）
+# ================================
+@app.route("/vvv2/tools")
+def kabaneriunato_tools():
+    base = os.path.join(app.root_path, "static", "tools", "vvv2")
+    index_path = os.path.join(base, "index.html")
+    if os.path.exists(index_path):
+        return send_from_directory(base, "index.html")
     abort(404)
 
 # ================================
