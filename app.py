@@ -1626,7 +1626,11 @@ def vvv2_tools():
     base = os.path.join(app.root_path, "static", "tools", "vvv2")
     index_path = os.path.join(base, "index.html")
     if os.path.exists(index_path):
-        return send_from_directory(base, "index.html")
+        response = send_from_directory(base, "index.html")
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+        return response
     abort(404)
 
 # ================================
