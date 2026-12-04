@@ -1,28 +1,298 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ヴァルヴレイヴ2 優遇狙いツール</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#242a35;color:#edf1f8;font-family:system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:420px;margin:auto;padding:12px 10px}
-header{border-left:3px solid #fb7185;padding-left:10px;margin:2px 0 12px}
-h1{font-size:16px;margin:0 0 2px}header p{font-size:12px;color:#a0aabd;margin:0}
-section{background:#303744;border:2px solid #8994a5;border-radius:10px;padding:8px;margin-bottom:8px}
-h2{font-size:12px;color:#b5c0d2;margin:0 0 8px}
-.buttons,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-button{font:inherit;font-size:13px;font-weight:700;border:1px solid transparent;border-radius:7px;padding:9px 4px;min-height:40px;cursor:pointer;touch-action:manipulation;color:white;transition:transform .1s,filter .1s}
-button:active:not(:disabled){transform:scale(.97);filter:brightness(1.05)}button:focus-visible{outline:2px solid white;outline-offset:2px}button:disabled{opacity:.35;cursor:default}
-.cz{background:#51406d;color:#f4f4f5;border-color:#a58acb}.battle{background:#304e75;color:#f4f4f5;border-color:#80a8d7}.rev{background:#713b46;color:#f4f4f5;border-color:#d18b96}.at{background:#70552e;color:#f4f4f5;border-color:#d8b16b}
-.buttons button,.chip{border-width:2px}
-.actions{display:flex;gap:6px;margin-top:7px}.actions button{flex:1;background:transparent;border-color:#8994a5;color:#aeb9ca;font-size:11px;padding:5px;min-height:32px}
-#history{display:flex;flex-wrap:wrap;gap:5px;min-height:24px;align-items:center}.chip{font-size:11px;padding:4px 6px;border-radius:4px;border:2px solid;font-weight:600}.chip:last-child{outline:1px solid #c4cddd;outline-offset:1px}
-.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}.stat{text-align:center;padding:2px;font-size:10px;color:#aeb9ca}.stat+.stat{border-left:1px solid #8994a5}.stat strong{display:block;font-size:14px;margin-top:3px;color:#f4f6fa;font-variant-numeric:tabular-nums}
-.result{text-align:center;background:linear-gradient(145deg,#363e4b,#303744);border-color:#8994a5;padding:8px}.result h2{color:#dfd1b3;margin-bottom:2px}.result strong{display:block;font-size:18px;line-height:1.2;margin:3px 0;color:#fbbf54;font-variant-numeric:tabular-nums}#status{font-size:11px;color:#aeb9ca;min-height:15px}.empty{color:#8794aa;font-size:11px}.history-heading{display:flex;justify-content:space-between;align-items:center}.history-heading span{font-size:10px;color:#8794aa;margin-bottom:8px}
-@media(max-width:360px){main{padding:8px}section{padding:8px}.stat{font-size:9px}h1{font-size:16px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ヴァルヴレイヴ2 優遇狙いツール</title>
+
+  <!-- ================================
+       Google Analytics
+  ================================= -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-HXM85ZV043"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-HXM85ZV043');
+  </script>
+
+  <style>
+    /* ================================
+       基本設定
+    ================================= */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #242a35;
+      color: #edf1f8;
+      font-family: system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 420px;
+      margin: auto;
+      padding: 12px 10px;
+    }
+
+    /* ================================
+       ヘッダー
+    ================================= */
+    header {
+      border-left: 3px solid #fb7185;
+      padding-left: 10px;
+      margin: 2px 0 12px;
+    }
+
+    h1 {
+      font-size: 16px;
+      margin: 0 0 2px;
+    }
+
+    header p {
+      font-size: 12px;
+      color: #a0aabd;
+      margin: 0;
+    }
+
+    /* ================================
+       各項目の共通設定
+    ================================= */
+    section {
+      background: #303744;
+      border: 2px solid #8994a5;
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 12px;
+      color: #b5c0d2;
+      margin: 0 0 8px;
+    }
+
+    .buttons,
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    /* ================================
+       ボタン共通設定
+    ================================= */
+    button {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 9px 4px;
+      min-height: 40px;
+      cursor: pointer;
+      touch-action: manipulation;
+      color: white;
+      transition: transform .1s, filter .1s;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(.97);
+      filter: brightness(1.05);
+    }
+
+    button:focus-visible {
+      outline: 2px solid white;
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+
+    /* ================================
+       CZ：紫
+    ================================= */
+    .cz {
+      background: #51406d;
+      color: #f4f4f5;
+      border-color: #a58acb;
+    }
+
+    /* ================================
+       決戦ボナ：青
+    ================================= */
+    .battle {
+      background: #304e75;
+      color: #f4f4f5;
+      border-color: #80a8d7;
+    }
+
+    /* ================================
+       革命ボナ：赤
+    ================================= */
+    .rev {
+      background: #713b46;
+      color: #f4f4f5;
+      border-color: #d18b96;
+    }
+
+    /* ================================
+       AT：オレンジ
+    ================================= */
+    .at {
+      background: #70552e;
+      color: #f4f4f5;
+      border-color: #d8b16b;
+    }
+
+    .buttons button,
+    .chip {
+      border-width: 2px;
+    }
+
+    /* ================================
+       戻る・リセットボタン
+    ================================= */
+    .actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .actions button {
+      flex: 1;
+      background: transparent;
+      border-color: #8994a5;
+      color: #aeb9ca;
+      font-size: 11px;
+      padding: 5px;
+      min-height: 32px;
+    }
+
+    /* ================================
+       入力履歴
+    ================================= */
+    #history {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      min-height: 24px;
+      align-items: center;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 2px solid;
+      font-weight: 600;
+    }
+
+    .chip:last-child {
+      outline: 1px solid #c4cddd;
+      outline-offset: 1px;
+    }
+
+    .empty {
+      color: #8794aa;
+      font-size: 11px;
+    }
+
+    .history-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-heading span {
+      font-size: 10px;
+      color: #8794aa;
+      margin-bottom: 8px;
+    }
+
+    /* ================================
+       回数表示
+    ================================= */
+    .stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .stat {
+      text-align: center;
+      padding: 2px;
+      font-size: 10px;
+      color: #aeb9ca;
+    }
+
+    .stat + .stat {
+      border-left: 1px solid #8994a5;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 14px;
+      margin-top: 3px;
+      color: #f4f6fa;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================================
+       機械割表示
+    ================================= */
+    .result {
+      text-align: center;
+      background: linear-gradient(145deg, #363e4b, #303744);
+      border-color: #8994a5;
+      padding: 8px;
+    }
+
+    .result h2 {
+      color: #dfd1b3;
+      margin-bottom: 2px;
+    }
+
+    .result strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.2;
+      margin: 3px 0;
+      color: #fbbf54;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #status {
+      font-size: 11px;
+      color: #aeb9ca;
+      min-height: 15px;
+    }
+
+    /* ================================
+       小型スマートフォン対応
+    ================================= */
+    @media (max-width: 360px) {
+      main {
+        padding: 8px;
+      }
+
+      section {
+        padding: 8px;
+      }
+
+      .stat {
+        font-size: 9px;
+      }
+
+      h1 {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 <body><main>
 <header><h1>ヴァルヴレイヴ2</h1><p>優遇狙いツール</p></header>
