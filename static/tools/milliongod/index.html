@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ミリオンゴッド シナリオ判別ツール</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#242019;color:#fff5d6;font-family:system-ui,-apple-system,sans-serif}main{max-width:440px;margin:auto;padding:12px 10px}header{border-left:3px solid #eac354;padding-left:10px;margin-bottom:12px}h1{font-size:18px;margin:0}header p{font-size:12px;color:#c9b98e;margin:4px 0}section{background:#352e20;border:1px solid #a68a42;border-radius:9px;padding:10px;margin-bottom:10px}h2{font-size:14px;color:#f1cf71;margin:0 0 8px}.game{display:grid;grid-template-columns:32px repeat(2,minmax(0,1fr));gap:6px;align-items:center;margin:6px 0}button{font:inherit;font-size:12px;font-weight:bold;min-height:38px;border:1px solid #8b7953;border-radius:6px;background:#484032;color:#fff5d6;cursor:pointer;touch-action:manipulation}button.odd{color:#ff8585}button.active{background:#e9c45e;color:#30230b;border-color:#ffe6a0}button.odd.active{background:#a9212b;color:#fff;border-color:#ff9292}.reset{width:100%;margin-top:8px}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;text-align:center}th,td{border:1px solid #75643e;padding:7px 1px}th{background:#65512a;color:#fff0b8}th:first-child{width:22%}th:last-child{width:27%}td.odd{color:#ff8585;font-weight:bold}tr.match{background:#443921}small{display:block;color:#c9b98e;font-size:11px;margin-top:8px}
+*{box-sizing:border-box}body{margin:0;background:#242019;color:#fff5d6;font-family:system-ui,-apple-system,sans-serif}main{max-width:440px;margin:auto;padding:12px 10px}header{border-left:3px solid #eac354;padding-left:10px;margin-bottom:12px}h1{font-size:18px;margin:0}header p{font-size:12px;color:#c9b98e;margin:4px 0}section{background:#352e20;border:1px solid #a68a42;border-radius:9px;padding:10px;margin-bottom:10px}h2{font-size:14px;color:#f1cf71;margin:0 0 8px}.game{display:grid;grid-template-columns:32px repeat(2,minmax(0,1fr));gap:6px;align-items:center;margin:6px 0}button{font:inherit;font-size:12px;font-weight:bold;min-height:38px;border:1px solid #8b7953;border-radius:6px;background:#484032;color:#fff5d6;cursor:pointer;touch-action:manipulation}button.odd{color:#ff8585}button.active{background:#e9c45e;color:#30230b;border-color:#ffe6a0}button.odd.active{background:#a9212b;color:#fff;border-color:#ff9292}.reset{width:100%;margin-top:8px}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px;text-align:center}th,td{border:1px solid #75643e;padding:7px 1px}th{background:#65512a;color:#fff0b8}.scenario-table th:first-child{width:15%}.scenario-table th:nth-child(2){width:19%}.scenario-table th:last-child{width:24%}td.odd{color:#ff8585;font-weight:bold}tr.match{background:#443921}small{display:block;color:#c9b98e;font-size:11px;margin-top:8px}
 th.selected-col{background:#786438;color:#fff0b8}td.selected-col{background:#57492b;border-color:#897449;color:#fff5d6}td.selected-col.odd{color:#ff8585}
 .rules th:first-child{width:76%}.rules th:last-child{width:24%}.rules td{padding:8px 5px;background:#443921}.rules td:first-child{text-align:left}.rules td:last-child{color:#f3d17b;font-weight:bold}.latent{margin:0;font-size:12px;line-height:1.7}
 .extra summary{font-size:14px;font-weight:bold;color:#f1cf71;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px;touch-action:manipulation}.extra summary::-webkit-details-marker{display:none}.extra summary::after{content:"▾";color:#c9b98e}.extra[open] summary{margin-bottom:8px}.extra[open] summary::after{content:"▴"}
@@ -21,7 +21,7 @@ th.selected-col{background:#786438;color:#fff0b8}td.selected-col{background:#574
 <body><main>
 <header><h1>ミリオンゴッド シナリオ判別ツール</h1></header>
 <section><h2>出目状況</h2><div id="inputs"></div><button class="reset" id="reset">リセット</button></section>
-<section><h2>シナリオ一覧</h2><table><thead><tr><th>期待度</th><th>1G</th><th>2G</th><th>3G</th><th>4G</th><th>5G</th></tr></thead><tbody id="scenarios"></tbody></table><small>奇テ：奇数テンパイ　奇揃：奇数揃い</small></section>
+<section><h2>シナリオ一覧</h2><table class="scenario-table"><thead><tr><th>前兆Lv</th><th>期待度</th><th>1G</th><th>2G</th><th>3G</th><th>4G</th><th>5G</th></tr></thead><tbody id="scenarios"></tbody></table><small>奇テ：奇数テンパイ　奇揃：奇数揃い</small></section>
 <section><details class="extra"><summary>その他のシナリオ演出法則</summary>
 <table class="rules"><thead><tr><th>その他法則</th><th>期待度</th></tr></thead><tbody>
 <tr><td>1〜4G目に鏡発生</td><td>チャンス</td></tr>
@@ -37,22 +37,22 @@ th.selected-col{background:#786438;color:#fff0b8}td.selected-col{background:#574
 <section><details class="extra"><summary>潜伏濃厚パターン</summary><p class="latent">奇数テンパイケツ偶数以外 or 偶数揃い以外</p></details></section>
 </main><script>
 const scenarios = [
- ['低',       [1,0,1,0]],
- ['低',       [0,1,0,1]],
- ['低',       [0,0,1,0]],
- ['中',       [0,0,0,1]],
- ['中',       [0,0,1,1]],
- ['中',       [0,1,1,0]],
- ['中',       [1,0,0,0]],
- ['70%',      [1,1,0,0]],
- ['70%',      [1,0,0,1]],
- ['70%',      [0,1,0,0]],
- ['85%以上',  [1,0,1,1]],
- ['85%以上',  [0,1,1,1]],
- ['85%以上',  [1,1,0,1]],
- ['85%以上',  [1,1,1,0]],
- ['濃厚',     [0,0,0,0]],
- ['濃厚',     [1,1,1,1]]
+ ['低',       [1,0,1,0], 'E3'],
+ ['低',       [0,1,0,1], 'E2'],
+ ['低',       [0,0,1,0], 'E1'],
+ ['中',       [0,0,0,1], 'D4'],
+ ['中',       [0,0,1,1], 'D3'],
+ ['中',       [0,1,1,0], 'D2'],
+ ['中',       [1,0,0,0], 'D1'],
+ ['70%',      [1,1,0,0], 'C3'],
+ ['70%',      [1,0,0,1], 'C2'],
+ ['70%',      [0,1,0,0], 'C1'],
+ ['85%以上',  [1,0,1,1], 'B4'],
+ ['85%以上',  [0,1,1,1], 'B3'],
+ ['85%以上',  [1,1,0,1], 'B2'],
+ ['85%以上',  [1,1,1,0], 'B1'],
+ ['濃厚',     [0,0,0,0], 'A2'],
+ ['濃厚',     [1,1,1,1], 'A1']
 ];
 const selected = [null,null,null,null];
 const labels = ['–','奇テ','奇揃'];
@@ -69,8 +69,8 @@ for(let g=0;g<4;g++){
 function render(){
  const matches=scenarios.filter(([,pattern])=>pattern.every((v,g)=>selected[g]===null||selected[g]===v));
  document.querySelectorAll('[data-game]').forEach(b=>{const active=selected[Number(b.dataset.game)]===Number(b.dataset.value);b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
- document.querySelectorAll('table:has(#scenarios) thead th').forEach((th,i)=>th.classList.toggle('selected-col',matches.length>1&&i>=1&&i<=4&&selected[i-1]!==null));
- tbody.innerHTML=matches.map(s=>{const [rank,pattern]=s;return `<tr class="match"><td>${rank}</td>${pattern.map((v,g)=>`<td class="${v?'odd':''} ${matches.length>1&&selected[g]!==null?'selected-col':''}">${labels[v]}</td>`).join('')}<td class="odd">${rank==='濃厚'?'奇揃':'奇揃 or 奇テ'}</td></tr>`;}).join('');
+ document.querySelectorAll('table:has(#scenarios) thead th').forEach((th,i)=>th.classList.toggle('selected-col',matches.length>1&&i>=2&&i<=5&&selected[i-2]!==null));
+ tbody.innerHTML=matches.map(s=>{const [rank,pattern,level]=s;return `<tr class="match"><td>${level}</td><td>${rank}</td>${pattern.map((v,g)=>`<td class="${v?'odd':''} ${matches.length>1&&selected[g]!==null?'selected-col':''}">${labels[v]}</td>`).join('')}<td class="odd">${rank==='濃厚'?'奇揃':'奇揃 or 奇テ'}</td></tr>`;}).join('');
 }
 document.getElementById('reset').addEventListener('click',()=>{selected.fill(null);render();});render();
 </script></body></html>
