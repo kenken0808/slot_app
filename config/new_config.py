@@ -17,6 +17,97 @@ COMMON_LINKS = [
 # 機種マスタ（UI・設定・リンクすべて統合）
 # =========================================================
 machine_configs = {
+    "zegapainetr": {
+        "display_name": "L ゼーガペインETR",
+        "file_key": "zegapainetr",
+        "search_word": "ぜーがぺいん",
+        "links": [
+            {
+                "og_image": "icon/garointhedarkness_v1.jpg",
+                "link_url": "https://note.com/kenslodata/n/n65c0fa369e06"
+            }
+        ],
+        "settings": {
+            "exclude_games": 40,
+            "coin_moti": 32.0,
+            "mode_options": ["ボーナス"],
+            "time_options": ["朝イチ", "朝イチ以外", "下位後", "上位後"],
+            "game": (0, 900, 50, 900,0),
+            "through": (0, 10, 1, 10),
+            "at_gap": (0, 4000, 50, 4000),
+            "prev_rb_game": (0, 900, 50, 900),
+            "prev_rb_coin": {
+                "不問": None,
+            },
+            "prev_at_game": (0, 4000, 50, 4000),
+            "prev_at_coin": (0, 3000, 100,9999),
+            "prev_diff": (-4000, 2400, 100,-9999,2400),
+            "custom_condition_options": ["不問"],
+            "locked_fields": ["custom_condition"],
+            "help_texts": {
+                "time": """
+                    【ボーナス間天井】
+                    恩恵は成功濃厚のCZ当選。
+                    朝イチ　　　　：599G
+                    朝イチ以外　　：831G
+                    ハル決戦敗北後：200G
+
+                    【CZ間天井】
+                    恩恵はCZ当選。
+                    朝イチ　　：200G
+                    朝イチ以外：400G
+                    """
+            }
+        }
+    },
+    "assaultlily": {
+        "display_name": "L アサルトリリィ",
+        "file_key": "assaultlily",
+        "search_word": "あさるとりりぃ",
+        "links": [
+            {
+                "og_image": "icon/assaultlily_v1.jpg",
+                "link_url": "https://note.com/kenslodata/n/nce0f84dbaca0"
+            }
+        ],
+        "settings": {
+            "exclude_games": 40,
+            "coin_moti": 31.0,
+            "mode_options": ["ボーナス", "AT"],
+            "time_options": ["朝イチ", "朝イチ以外", "下位後", "上位後"],
+            "game": (0, 900, 50, 900,0),
+            "through": (0, 4, 1, 4),
+            "at_gap": (0, 1550, 50, 1550),
+            "prev_rb_game": (0, 900, 50, 900),
+            "prev_rb_coin": {
+                "不問": None,
+            },
+            "prev_at_game": (0, 1550, 50, 1550),
+            "prev_at_coin": (0, 3000, 100,9999),
+            "prev_diff": (-4000, 2400, 100,-9999,2400),
+            "custom_condition_options": ["不問"],
+            "locked_fields": ["custom_condition"],
+            "help_texts": {
+                "time": """
+                    【AT間天井】
+                    恩恵はAT当選。
+                    不問：1400G
+
+                    【ボーナス間天井】
+                    恩恵はボーナス当選。
+                    朝イチ　　：300G
+                    朝イチ以外：800G
+                    切断後　　：300G
+                    """,
+                "through": """
+                    【ボーナススルー天井】
+                    恩恵はAT濃厚のボーナス当選。
+                    朝イチ　　：3スルー後4回目
+                    朝イチ以外：4スルー後5回目
+                    """
+            }
+        }
+    },
     "garointhedarkness": {
         "display_name": "L 牙狼 闇を照らす者",
         "file_key": "garointhedarkness",
@@ -3106,7 +3197,7 @@ TOOL_PASSWORDS = {
 # =====================================================================
 # 20260623新ツール用パスワード
 # =====================================================================
-NEW_TOOL_PASSWORD = "221288"
+NEW_TOOL_PASSWORD = "374334"
 
 __all__ = [
     "machine_configs",
