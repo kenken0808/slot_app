@@ -1649,6 +1649,22 @@ def milliongod_tools():
     abort(404)
 
 # ================================
+# 🔹 獣王グラフ作成ツール（/beastking/tools）
+# ================================
+@app.route("/beastking/tools")
+def beastking_tools():
+    base = os.path.join(app.root_path, "static", "tools", "beastking")
+    index_path = os.path.join(base, "index.html")
+    if os.path.exists(index_path):
+        response = send_from_directory(base, "index.html")
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+        return response
+    abort(404)
+
+
+# ================================
 # 🔹 グラブル クリティカル計算ツール
 # ================================
 @app.route("/granbluefantasy/critical")
