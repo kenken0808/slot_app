@@ -61,7 +61,7 @@ machine_configs = {
         "search_word": "ぜーがぺいん",
         "links": [
             {
-                "og_image": "icon/garointhedarkness_v1.jpg",
+                "og_image": "icon/zegapainetr_v1.jpg",
                 "link_url": "https://note.com/kenslodata/n/n65c0fa369e06"
             }
         ],
