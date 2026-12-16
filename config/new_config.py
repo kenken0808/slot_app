@@ -17,6 +17,44 @@ COMMON_LINKS = [
 # 機種マスタ（UI・設定・リンクすべて統合）
 # =========================================================
 machine_configs = {
+    "akamata": {
+        "display_name": "L アカマター",
+        "file_key": "akamata",
+        "search_word": "あかまたー",
+        "links": [
+            {
+                "og_image": "icon/akamata_v1.jpg",
+                "link_url": "https://note.com/kenslodata/n/nee823e2420c8"
+            }
+        ],
+        "settings": {
+            "exclude_games": 32,
+            "coin_moti": 28.2,
+            "mode_options": ["ボーナス", "天国"],
+            "time_options": ["朝イチ", "朝イチ以外"],
+            "game": (0, 1050, 50, 1050,0),
+            "through": (0, 10, 1, 10),
+            "at_gap": (0, 2500, 50, 2500),
+            "prev_rb_game": (0, 1050, 50, 1050),
+            "prev_rb_coin": {
+                "不問": None,
+            },
+            "prev_at_game": (0, 2500, 50, 2500),
+            "prev_at_coin": (0, 3000, 100,9999),
+            "prev_diff": (-4000, 2400, 100,-9999,2400),
+            "custom_condition_options": ["不問"],
+            "locked_fields": ["custom_condition"],
+            "help_texts": {
+                "time": """
+                    【ボーナス間天井】
+                    恩恵はボーナス当選。
+                    朝イチ　　：649G
+                    朝イチ以外：996G
+                    バブリー後：128G
+                    """
+            }
+        }
+    },
     "zegapainetr": {
         "display_name": "L ゼーガペインETR",
         "file_key": "zegapainetr",
